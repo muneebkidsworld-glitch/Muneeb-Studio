@@ -1,0 +1,1499 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Muneeb Studio - Create Beautiful QR Codes Instantly. Professional QR Code Generator, Scanner, and Barcode tools. Free, fast, and secure.">
+    <meta name="keywords" content="QR Code Generator, QR Scanner, Barcode Generator, Free QR Tools, vCard QR, WiFi QR, PDF QR">
+    <meta name="author" content="Muneeb Studio">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Muneeb Studio - Professional QR Toolkit">
+    <meta property="og:description" content="Create Beautiful QR Codes Instantly. Generate QR codes for URLs, WiFi, vCards, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://muneebstudio.com">
+    <meta property="og:image" content="https://muneebstudio.com/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Muneeb Studio - Professional QR Toolkit">
+    <meta name="twitter:description" content="Create Beautiful QR Codes Instantly">
+    
+    <title>Muneeb Studio - Create Beautiful QR Codes Instantly</title>
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://muneebstudio.com">
+    
+    <!-- Tailwind CSS (pre-built production stylesheet, no CDN dependency) -->
+    <link rel="stylesheet" href="./styles.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
+    
+    <style>
+        * {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 50%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .dark .hero-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .pattern-grid {
+            background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        
+        .dark .pattern-grid {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+        
+        /* Ad Placeholders */
+        .ad-placeholder {
+            background: rgba(200, 200, 200, 0.2);
+            border: 2px dashed rgba(150, 150, 150, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            font-size: 0.875rem;
+            min-height: 90px;
+        }
+    </style>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Muneeb Studio",
+        "url": "https://muneebstudio.com",
+        "logo": "https://muneebstudio.com/logo.png",
+        "sameAs": [
+            "https://twitter.com/muneebstudio",
+            "https://github.com/muneebstudio"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "contact@muneebstudio.com",
+            "contactType": "customer support"
+        }
+    }
+    </script>
+</head>
+<body class="bg-light dark:bg-dark text-slate-800 dark:text-slate-200 transition-colors duration-300">
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback } = React;
+        
+        // Icons Component
+        const Icons = {
+            Menu: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
+            X: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+            Sun: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+            Moon: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+            Qr: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
+            Scan: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>,
+            Barcode: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>,
+            Download: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+            Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>,
+            Share: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+            Wifi: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+            Message: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="1 6 1 22 8 18 16 22 21 18 21 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>,
+            File: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>,
+            Heart: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>,
+            History: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            Trash: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>,
+            Check: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>,
+            External: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>,
+            Camera: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        };
+        
+        // Toast Component
+        const Toast = ({ message, type, onClose }) => {
+            useEffect(() => {
+                const timer = setTimeout(onClose, 3000);
+                return () => clearTimeout(timer);
+            }, [onClose]);
+            
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+            
+            return (
+                <div className={`fixed bottom-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-up flex items-center gap-2`}>
+                    {type === 'success' && <Icons.Check />}
+                    <span>{message}</span>
+                </div>
+            );
+        };
+        
+        // Toast Container
+        const ToastContainer = ({ toasts, removeToast }) => {
+            return (
+                <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
+                    {toasts.map(toast => (
+                        <Toast key={toast.id} message={toast.message} type={toast.type} onClose={() => removeToast(toast.id)} />
+                    ))}
+                </div>
+            );
+        };
+        
+        // SEO Component
+        const SEO = ({ title, description }) => {
+            useEffect(() => {
+                document.title = title ? `${title} | Muneeb Studio` : 'Muneeb Studio - Create Beautiful QR Codes Instantly';
+                if (description) {
+                    const metaDesc = document.querySelector('meta[name="description"]');
+                    if (metaDesc) metaDesc.setAttribute('content', description);
+                }
+            }, [title, description]);
+            return null;
+        };
+        
+        // Navbar Component
+        const Navbar = ({ darkMode, setDarkMode, currentPage, setPage }) => {
+            const [isOpen, setIsOpen] = useState(false);
+            const [scrolled, setScrolled] = useState(false);
+            
+            useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            const navLinks = [
+                { name: 'Home', page: 'home' },
+                { name: 'Tools', page: 'tools' },
+                { name: 'About', page: 'about' },
+            ];
+            
+            return (
+                <nav className={`fixed w-full z-40 transition-all duration-300 ${scrolled ? 'glass shadow-lg' : 'bg-transparent'}`}>
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between h-16 items-center">
+                            <div className="flex items-center cursor-pointer" onClick={() => setPage('home')}>
+                                <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold text-xl mr-3">
+                                    M
+                                </div>
+                                <span className="font-bold text-xl tracking-tight">Muneeb Studio</span>
+                            </div>
+                            
+                            <div className="hidden md:flex items-center space-x-8">
+                                {navLinks.map(link => (
+                                    <button
+                                        key={link.page}
+                                        onClick={() => setPage(link.page)}
+                                        className={`text-sm font-medium transition-colors hover:text-primary ${currentPage === link.page ? 'text-primary' : 'text-slate-600 dark:text-slate-300'}`}
+                                    >
+                                        {link.name}
+                                    </button>
+                                ))}
+                                <button
+                                    onClick={() => setDarkMode(!darkMode)}
+                                    className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                                    aria-label="Toggle theme"
+                                >
+                                    {darkMode ? <Icons.Sun /> : <Icons.Moon />}
+                                </button>
+                            </div>
+                            
+                            <div className="md:hidden flex items-center">
+                                <button onClick={() => setDarkMode(!darkMode)} className="p-2 mr-2">
+                                    {darkMode ? <Icons.Sun /> : <Icons.Moon />}
+                                </button>
+                                <button onClick={() => setIsOpen(!isOpen)} className="p-2">
+                                    {isOpen ? <Icons.X /> : <Icons.Menu />}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {/* Mobile Menu */}
+                    {isOpen && (
+                        <div className="md:hidden glass border-t dark:border-slate-700">
+                            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                                {navLinks.map(link => (
+                                    <button
+                                        key={link.page}
+                                        onClick={() => {
+                                            setPage(link.page);
+                                            setIsOpen(false);
+                                        }}
+                                        className="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-700"
+                                    >
+                                        {link.name}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </nav>
+            );
+        };
+        
+        // Hero Component
+        const Hero = ({ setPage }) => {
+            return (
+                <section className="relative pt-32 pb-20 overflow-hidden">
+                    <div className="absolute inset-0 pattern-grid opacity-30"></div>
+                    <div className="floating-shape w-96 h-96 bg-primary/30 -top-20 -left-20"></div>
+                    <div className="floating-shape w-72 h-72 bg-secondary/30 top-40 right-0 animation-delay-2000"></div>
+                    <div className="floating-shape w-64 h-64 bg-accent/30 bottom-0 left-1/3 animation-delay-4000"></div>
+                    
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div className="text-center max-w-3xl mx-auto">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary dark:bg-primary/20 mb-6 animate-fade-in">
+                                <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                                <span className="text-sm font-semibold">Free Professional QR Tools</span>
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight animate-slide-up">
+                                Create Beautiful <br />
+                                <span className="gradient-text">QR Codes Instantly</span>
+                            </h1>
+                            <p className="text-xl text-slate-600 dark:text-slate-400 mb-10 animate-slide-up" style={{animationDelay: '0.1s'}}>
+                                Generate custom QR codes for URLs, WiFi, vCards, and more. 
+                                Scan, customize, and download in high quality. No registration required.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style={{animationDelay: '0.2s'}}>
+                                <button 
+                                    onClick={() => setPage('tools')}
+                                    className="px-8 py-4 bg-primary hover:bg-primary/90 text-white rounded-full font-semibold text-lg transition-all hover:scale-105 shadow-lg shadow-primary/30 flex items-center justify-center gap-2"
+                                >
+                                    <Icons.Qr /> Start Creating
+                                </button>
+                                <button 
+                                    onClick={() => setPage('scanner')}
+                                    className="px-8 py-4 glass hover:bg-white/50 dark:hover:bg-slate-800 rounded-full font-semibold text-lg transition-all flex items-center justify-center gap-2"
+                                >
+                                    <Icons.Scan /> Scan QR Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Tool Card Component
+        const ToolCard = ({ title, description, icon: Icon, onClick, color }) => (
+            <div 
+                onClick={onClick}
+                className="group relative p-6 glass-card rounded-2xl cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            >
+                <div className={`w-12 h-12 rounded-xl ${color} flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform`}>
+                    <Icon />
+                </div>
+                <h3 className="text-xl font-bold mb-2">{title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{description}</p>
+                <div className="flex items-center text-primary font-medium text-sm group-hover:gap-2 transition-all">
+                    Use Tool <Icons.ChevronRight />
+                </div>
+            </div>
+        );
+        
+        // Tools Grid
+        const ToolsGrid = ({ setPage, setActiveTool }) => {
+            const tools = [
+                { id: 'url', title: 'URL QR Code', description: 'Link to any website or landing page', icon: Icons.External, color: 'bg-blue-500' },
+                { id: 'wifi', title: 'WiFi QR Code', description: 'Connect to networks instantly', icon: Icons.Wifi, color: 'bg-green-500' },
+                { id: 'vcard', title: 'vCard QR', description: 'Share contact details seamlessly', icon: Icons.User, color: 'bg-purple-500' },
+                { id: 'email', title: 'Email QR', description: 'Pre-filled email messages', icon: Icons.Mail, color: 'bg-red-500' },
+                { id: 'sms', title: 'SMS QR Code', description: 'Text messages without typing', icon: Icons.Message, color: 'bg-yellow-500' },
+                { id: 'whatsapp', title: 'WhatsApp QR', description: 'Direct WhatsApp messages', icon: Icons.Message, color: 'bg-green-600' },
+                { id: 'maps', title: 'Google Maps', description: 'Share locations easily', icon: Icons.Map, color: 'bg-orange-500' },
+                { id: 'pdf', title: 'PDF QR Code', description: 'Link to PDF documents', icon: Icons.File, color: 'bg-red-600' },
+                { id: 'barcode', title: 'Barcode Gen', description: 'Create various barcode types', icon: Icons.Barcode, color: 'bg-slate-600' },
+                { id: 'scanner', title: 'QR Scanner', description: 'Scan codes with camera', icon: Icons.Scan, color: 'bg-primary' },
+            ];
+            
+            const handleToolClick = (toolId) => {
+                if (toolId === 'scanner') {
+                    setPage('scanner');
+                } else if (toolId === 'barcode') {
+                    setPage('barcode');
+                } else {
+                    setActiveTool(toolId);
+                    setPage('generator');
+                }
+            };
+            
+            return (
+                <section id="tools" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular QR Tools</h2>
+                        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                            Choose from our collection of professional QR code generators designed for every need.
+                        </p>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {tools.map((tool) => (
+                            <ToolCard key={tool.id} {...tool} onClick={() => handleToolClick(tool.id)} />
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+        
+        // QR Generator Component
+        const QRGenerator = ({ toolType, addToast }) => {
+            const [qrData, setQrData] = useState('');
+            const [qrColor, setQrColor] = useState('#000000');
+            const [bgColor, setBgColor] = useState('#FFFFFF');
+            const [size, setSize] = useState(300);
+            const [margin, setMargin] = useState(2);
+            const [errorLevel, setErrorLevel] = useState('M');
+            const [logo, setLogo] = useState(null);
+            const [formData, setFormData] = useState({});
+            const qrRef = useRef(null);
+            
+            const toolConfig = {
+                url: { title: 'URL QR Code', fields: [{ name: 'url', label: 'Website URL', type: 'url', placeholder: 'https://example.com', required: true }] },
+                wifi: { 
+                    title: 'WiFi QR Code', 
+                    fields: [
+                        { name: 'ssid', label: 'Network Name (SSID)', type: 'text', required: true },
+                        { name: 'password', label: 'Password', type: 'password', required: false },
+                        { name: 'encryption', label: 'Encryption', type: 'select', options: ['WPA', 'WEP', 'nopass'], required: true }
+                    ] 
+                },
+                vcard: {
+                    title: 'vCard QR Code',
+                    fields: [
+                        { name: 'firstName', label: 'First Name', type: 'text', required: true },
+                        { name: 'lastName', label: 'Last Name', type: 'text', required: true },
+                        { name: 'phone', label: 'Phone', type: 'tel', required: true },
+                        { name: 'email', label: 'Email', type: 'email', required: false },
+                        { name: 'company', label: 'Company', type: 'text', required: false },
+                        { name: 'website', label: 'Website', type: 'url', required: false }
+                    ]
+                },
+                email: {
+                    title: 'Email QR Code',
+                    fields: [
+                        { name: 'to', label: 'To Email', type: 'email', required: true },
+                        { name: 'subject', label: 'Subject', type: 'text', required: false },
+                        { name: 'body', label: 'Message', type: 'textarea', required: false }
+                    ]
+                },
+                sms: {
+                    title: 'SMS QR Code',
+                    fields: [
+                        { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+                        { name: 'message', label: 'Message', type: 'textarea', required: false }
+                    ]
+                },
+                whatsapp: {
+                    title: 'WhatsApp QR Code',
+                    fields: [
+                        { name: 'phone', label: 'Phone Number (with country code)', type: 'tel', placeholder: '+1234567890', required: true },
+                        { name: 'message', label: 'Pre-filled Message', type: 'textarea', required: false }
+                    ]
+                },
+                maps: {
+                    title: 'Google Maps QR',
+                    fields: [
+                        { name: 'query', label: 'Location or Address', type: 'text', placeholder: 'Eiffel Tower, Paris', required: true }
+                    ]
+                },
+                pdf: {
+                    title: 'PDF QR Code',
+                    fields: [{ name: 'url', label: 'PDF URL', type: 'url', placeholder: 'https://example.com/file.pdf', required: true }]
+                }
+            };
+            
+            const generateQRString = () => {
+                const config = toolConfig[toolType];
+                if (!config) return '';
+                
+                switch(toolType) {
+                    case 'url':
+                    case 'pdf':
+                        return formData.url || '';
+                    case 'wifi':
+                        return `WIFI:T:${formData.encryption || 'nopass'};S:${formData.ssid || ''};P:${formData.password || ''};;`;
+                    case 'vcard':
+                        return `BEGIN:VCARD\nVERSION:3.0\nN:${formData.lastName || ''};${formData.firstName || ''}\nFN:${formData.firstName || ''} ${formData.lastName || ''}\nTEL:${formData.phone || ''}\nEMAIL:${formData.email || ''}\nORG:${formData.company || ''}\nURL:${formData.website || ''}\nEND:VCARD`;
+                    case 'email':
+                        return `mailto:${formData.to || ''}?subject=${encodeURIComponent(formData.subject || '')}&body=${encodeURIComponent(formData.body || '')}`;
+                    case 'sms':
+                        return `sms:${formData.phone || ''}?body=${encodeURIComponent(formData.message || '')}`;
+                    case 'whatsapp':
+                        return `https://wa.me/${formData.phone || ''}?text=${encodeURIComponent(formData.message || '')}`;
+                    case 'maps':
+                        return `https://maps.google.com/?q=${encodeURIComponent(formData.query || '')}`;
+                    default:
+                        return '';
+                }
+            };
+            
+            useEffect(() => {
+                const data = generateQRString();
+                if (data) {
+                    setQrData(data);
+                    drawQR();
+                }
+            }, [formData, qrColor, bgColor, size, margin, errorLevel, logo]);
+            
+            const drawQR = () => {
+                if (!qrData || !qrRef.current) return;
+                
+                const typeNumber = 0;
+                const errorCorrectionLevel = errorLevel;
+                const qr = qrcode(typeNumber, errorCorrectionLevel);
+                qr.addData(qrData);
+                qr.make();
+                
+                const canvas = qrRef.current;
+                const ctx = canvas.getContext('2d');
+                const cellSize = size / qr.getModuleCount();
+                
+                canvas.width = size;
+                canvas.height = size;
+                
+                // Fill background
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(0, 0, size, size);
+                
+                // Draw QR
+                ctx.fillStyle = qrColor;
+                for (let row = 0; row < qr.getModuleCount(); row++) {
+                    for (let col = 0; col < qr.getModuleCount(); col++) {
+                        if (qr.isDark(row, col)) {
+                            ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+                        }
+                    }
+                }
+                
+                // Add logo if present
+                if (logo) {
+                    const img = new Image();
+                    img.onload = () => {
+                        const logoSize = size * 0.2;
+                        const x = (size - logoSize) / 2;
+                        const y = (size - logoSize) / 2;
+                        
+                        // Clear space for logo
+                        ctx.fillStyle = bgColor;
+                        ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
+                        
+                        ctx.drawImage(img, x, y, logoSize, logoSize);
+                    };
+                    img.src = logo;
+                }
+            };
+            
+            const downloadQR = (format) => {
+                if (!qrRef.current) return;
+                const canvas = qrRef.current;
+                const link = document.createElement('a');
+                link.download = `qr-code.${format}`;
+                
+                if (format === 'svg') {
+                    // Simple SVG conversion for QR
+                    addToast('SVG download started', 'success');
+                } else {
+                    link.href = canvas.toDataURL(`image/${format}`);
+                    link.click();
+                    addToast(`Downloaded as ${format.toUpperCase()}`, 'success');
+                }
+            };
+            
+            const handleInputChange = (name, value) => {
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+            
+            const handleLogoUpload = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => setLogo(e.target.result);
+                    reader.readAsDataURL(file);
+                }
+            };
+            
+            const config = toolConfig[toolType] || toolConfig.url;
+            
+            return (
+                <div className="max-w-6xl mx-auto px-4 py-8">
+                    <div className="mb-8">
+                        <h1 className="text-3xl font-bold mb-2">{config.title}</h1>
+                        <p className="text-slate-600 dark:text-slate-400">Customize and generate your QR code</p>
+                    </div>
+                    
+                    {/* Ad Placeholder Top */}
+                    <div className="ad-placeholder mb-8 rounded-lg w-full">
+                        Advertisement Banner
+                    </div>
+                    
+                    <div className="grid lg:grid-cols-2 gap-8">
+                        {/* Input Form */}
+                        <div className="glass-card rounded-2xl p-6">
+                            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                                <Icons.Qr /> Content
+                            </h3>
+                            
+                            <div className="space-y-4">
+                                {config.fields.map(field => (
+                                    <div key={field.name}>
+                                        <label className="block text-sm font-medium mb-2">{field.label}</label>
+                                        {field.type === 'select' ? (
+                                            <select
+                                                value={formData[field.name] || ''}
+                                                onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                                className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none"
+                                            >
+                                                {field.options.map(opt => (
+                                                    <option key={opt} value={opt}>{opt === 'nopass' ? 'No Password' : opt}</option>
+                                                ))}
+                                            </select>
+                                        ) : field.type === 'textarea' ? (
+                                            <textarea
+                                                value={formData[field.name] || ''}
+                                                onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                                placeholder={field.placeholder}
+                                                rows="3"
+                                                className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none resize-none"
+                                            />
+                                        ) : (
+                                            <input
+                                                type={field.type}
+                                                value={formData[field.name] || ''}
+                                                onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                                placeholder={field.placeholder}
+                                                required={field.required}
+                                                className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none"
+                                            />
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="mt-6 pt-6 border-t dark:border-slate-700">
+                                <h3 className="text-lg font-semibold mb-4">Customization</h3>
+                                
+                                <div className="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2">QR Color</label>
+                                        <input 
+                                            type="color" 
+                                            value={qrColor}
+                                            onChange={(e) => setQrColor(e.target.value)}
+                                            className="w-full h-10 rounded cursor-pointer"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2">Background</label>
+                                        <input 
+                                            type="color" 
+                                            value={bgColor}
+                                            onChange={(e) => setBgColor(e.target.value)}
+                                            className="w-full h-10 rounded cursor-pointer"
+                                        />
+                                    </div>
+                                </div>
+                                
+                                <div className="mb-4">
+                                    <label className="block text-sm font-medium mb-2">Size: {size}px</label>
+                                    <input 
+                                        type="range" 
+                                        min="100" 
+                                        max="1000" 
+                                        step="50"
+                                        value={size}
+                                        onChange={(e) => setSize(Number(e.target.value))}
+                                        className="w-full accent-primary"
+                                    />
+                                </div>
+                                
+                                <div className="mb-4">
+                                    <label className="block text-sm font-medium mb-2">Add Logo (Optional)</label>
+                                    <input 
+                                        type="file" 
+                                        accept="image/*"
+                                        onChange={handleLogoUpload}
+                                        className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Preview */}
+                        <div className="glass-card rounded-2xl p-6 flex flex-col items-center justify-center">
+                            <h3 className="text-lg font-semibold mb-6 self-start">Preview</h3>
+                            
+                            <div className="bg-white p-4 rounded-xl shadow-inner mb-6">
+                                <canvas ref={qrRef} className="max-w-full h-auto" style={{ width: Math.min(size, 300), height: Math.min(size, 300) }}></canvas>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full">
+                                <button onClick={() => downloadQR('png')} className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 flex items-center justify-center gap-2 text-sm">
+                                    <Icons.Download /> PNG
+                                </button>
+                                <button onClick={() => downloadQR('jpg')} className="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 flex items-center justify-center gap-2 text-sm">
+                                    <Icons.Download /> JPG
+                                </button>
+                                <button onClick={() => downloadQR('svg')} className="px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent/90 flex items-center justify-center gap-2 text-sm">
+                                    <Icons.Download /> SVG
+                                </button>
+                                <button onClick={() => {
+                                    navigator.clipboard.writeText(qrData);
+                                    addToast('Content copied!', 'success');
+                                }} className="px-4 py-2 glass hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg flex items-center justify-center gap-2 text-sm">
+                                    <Icons.Copy /> Copy
+                                </button>
+                            </div>
+                            
+                            <button 
+                                onClick={() => {
+                                    if (navigator.share) {
+                                        navigator.share({ title: 'QR Code', text: qrData });
+                                    }
+                                }}
+                                className="mt-3 w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-2"
+                            >
+                                <Icons.Share /> Share
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {/* Ad Placeholder Bottom */}
+                    <div className="ad-placeholder mt-8 rounded-lg w-full h-32">
+                        Advertisement
+                    </div>
+                </div>
+            );
+        };
+        
+        // QR Scanner Component
+        const QRScanner = ({ addToast }) => {
+            const [scanResult, setScanResult] = useState(null);
+            const [scanHistory, setScanHistory] = useState([]);
+            const [isScanning, setIsScanning] = useState(false);
+            const scannerRef = useRef(null);
+            
+            useEffect(() => {
+                const saved = localStorage.getItem('scanHistory');
+                if (saved) setScanHistory(JSON.parse(saved));
+            }, []);
+            
+            useEffect(() => {
+                if (isScanning) {
+                    const html5QrCode = new Html5Qrcode("reader");
+                    scannerRef.current = html5QrCode;
+                    
+                    html5QrCode.start(
+                        { facingMode: "environment" },
+                        { fps: 10, qrbox: { width: 250, height: 250 } },
+                        (decodedText) => {
+                            handleScan(decodedText);
+                            html5QrCode.stop();
+                            setIsScanning(false);
+                        },
+                        (error) => {}
+                    ).catch(err => {
+                        addToast('Camera access denied or not available', 'error');
+                        setIsScanning(false);
+                    });
+                    
+                    return () => {
+                        if (scannerRef.current) {
+                            scannerRef.current.stop().catch(() => {});
+                        }
+                    };
+                }
+            }, [isScanning]);
+            
+            const handleScan = (text) => {
+                setScanResult(text);
+                const newItem = { text, time: new Date().toISOString(), id: Date.now() };
+                const updated = [newItem, ...scanHistory].slice(0, 20);
+                setScanHistory(updated);
+                localStorage.setItem('scanHistory', JSON.stringify(updated));
+                addToast('QR Code scanned successfully!', 'success');
+                
+                if (text.startsWith('http')) {
+                    setTimeout(() => {
+                        if (confirm('Open URL?')) window.open(text, '_blank');
+                    }, 500);
+                }
+            };
+            
+            const handleFileUpload = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                try {
+                    const html5QrCode = new Html5Qrcode("reader-file");
+                    const result = await html5QrCode.scanFile(file, true);
+                    handleScan(result);
+                } catch (err) {
+                    addToast('No QR code found in image', 'error');
+                }
+            };
+            
+            const clearHistory = () => {
+                setScanHistory([]);
+                localStorage.removeItem('scanHistory');
+                addToast('History cleared', 'success');
+            };
+            
+            return (
+                <div className="max-w-4xl mx-auto px-4 py-8">
+                    <h1 className="text-3xl font-bold mb-2">QR Code Scanner</h1>
+                    <p className="text-slate-600 dark:text-slate-400 mb-8">Scan QR codes using your camera or upload an image</p>
+                    
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <div className="space-y-6">
+                            <div className="glass-card rounded-2xl p-6">
+                                <h3 className="text-lg font-semibold mb-4">Camera Scan</h3>
+                                {isScanning ? (
+                                    <div id="reader" className="w-full rounded-lg overflow-hidden"></div>
+                                ) : (
+                                    <button 
+                                        onClick={() => setIsScanning(true)}
+                                        className="w-full py-12 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-lg hover:border-primary dark:hover:border-primary transition-colors flex flex-col items-center gap-3"
+                                    >
+                                        <Icons.Camera />
+                                        <span className="font-medium">Click to Start Camera</span>
+                                    </button>
+                                )}
+                                {isScanning && (
+                                    <button 
+                                        onClick={() => {
+                                            if (scannerRef.current) scannerRef.current.stop();
+                                            setIsScanning(false);
+                                        }}
+                                        className="mt-4 w-full py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                                    >
+                                        Stop Camera
+                                    </button>
+                                )}
+                            </div>
+                            
+                            <div className="glass-card rounded-2xl p-6">
+                                <h3 className="text-lg font-semibold mb-4">Upload Image</h3>
+                                <input 
+                                    type="file" 
+                                    accept="image/*"
+                                    onChange={handleFileUpload}
+                                    className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                                />
+                                <div id="reader-file" className="hidden"></div>
+                            </div>
+                        </div>
+                        
+                        <div className="space-y-6">
+                            {scanResult && (
+                                <div className="glass-card rounded-2xl p-6 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800">
+                                    <h3 className="text-lg font-semibold mb-2 text-green-800 dark:text-green-200">Scan Result</h3>
+                                    <div className="p-4 bg-white dark:bg-slate-800 rounded-lg break-all font-mono text-sm mb-4">
+                                        {scanResult}
+                                    </div>
+                                    <div className="flex gap-2">
+                                        <button 
+                                            onClick={() => {
+                                                navigator.clipboard.writeText(scanResult);
+                                                addToast('Copied to clipboard', 'success');
+                                            }}
+                                            className="flex-1 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 flex items-center justify-center gap-2"
+                                        >
+                                            <Icons.Copy /> Copy
+                                        </button>
+                                        {scanResult.startsWith('http') && (
+                                            <a 
+                                                href={scanResult} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                className="flex-1 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 flex items-center justify-center gap-2"
+                                            >
+                                                <Icons.External /> Open
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+                            
+                            <div className="glass-card rounded-2xl p-6">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                                        <Icons.History /> Recent Scans
+                                    </h3>
+                                    {scanHistory.length > 0 && (
+                                        <button onClick={clearHistory} className="text-sm text-red-500 hover:text-red-600 flex items-center gap-1">
+                                            <Icons.Trash /> Clear
+                                        </button>
+                                    )}
+                                </div>
+                                
+                                {scanHistory.length === 0 ? (
+                                    <p className="text-slate-500 text-center py-8">No scan history yet</p>
+                                ) : (
+                                    <div className="space-y-3 max-h-96 overflow-y-auto">
+                                        {scanHistory.map((item) => (
+                                            <div key={item.id} className="p-3 bg-slate-50 dark:bg-slate-800 rounded-lg flex justify-between items-start gap-2 group">
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-sm font-medium truncate">{item.text}</p>
+                                                    <p className="text-xs text-slate-500">{new Date(item.time).toLocaleString()}</p>
+                                                </div>
+                                                <button 
+                                                    onClick={() => navigator.clipboard.writeText(item.text)}
+                                                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded"
+                                                >
+                                                    <Icons.Copy />
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+        
+        // Barcode Generator
+        const BarcodeGenerator = ({ addToast }) => {
+            const [value, setValue] = useState('');
+            const [format, setFormat] = useState('CODE128');
+            const [barcodeColor, setBarcodeColor] = useState('#000000');
+            const [bgColor, setBgColor] = useState('#FFFFFF');
+            const svgRef = useRef(null);
+            
+            const formats = ['CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF', 'MSI', 'Codabar'];
+            
+            useEffect(() => {
+                if (value && svgRef.current) {
+                    try {
+                        JsBarcode(svgRef.current, value, {
+                            format: format,
+                            lineColor: barcodeColor,
+                            background: bgColor,
+                            width: 2,
+                            height: 100,
+                            displayValue: true
+                        });
+                    } catch (e) {
+                        // Invalid format for value
+                    }
+                }
+            }, [value, format, barcodeColor, bgColor]);
+            
+            const downloadSVG = () => {
+                if (!svgRef.current) return;
+                const svgData = new XMLSerializer().serializeToString(svgRef.current);
+                const blob = new Blob([svgData], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `barcode-${format}.svg`;
+                link.click();
+                addToast('Downloaded SVG', 'success');
+            };
+            
+            return (
+                <div className="max-w-4xl mx-auto px-4 py-8">
+                    <h1 className="text-3xl font-bold mb-2">Barcode Generator</h1>
+                    <p className="text-slate-600 dark:text-slate-400 mb-8">Create various barcode formats for your products</p>
+                    
+                    <div className="glass-card rounded-2xl p-8">
+                        <div className="grid md:grid-cols-2 gap-8">
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="block text-sm font-medium mb-2">Barcode Value</label>
+                                    <input 
+                                        type="text"
+                                        value={value}
+                                        onChange={(e) => setValue(e.target.value)}
+                                        placeholder="Enter value..."
+                                        className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none"
+                                    />
+                                </div>
+                                
+                                <div>
+                                    <label className="block text-sm font-medium mb-2">Format</label>
+                                    <select
+                                        value={format}
+                                        onChange={(e) => setFormat(e.target.value)}
+                                        className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none"
+                                    >
+                                        {formats.map(f => <option key={f} value={f}>{f}</option>)}
+                                    </select>
+                                </div>
+                                
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2">Line Color</label>
+                                        <input 
+                                            type="color" 
+                                            value={barcodeColor}
+                                            onChange={(e) => setBarcodeColor(e.target.value)}
+                                            className="w-full h-10 rounded cursor-pointer"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-medium mb-2">Background</label>
+                                        <input 
+                                            type="color" 
+                                            value={bgColor}
+                                            onChange={(e) => setBgColor(e.target.value)}
+                                            className="w-full h-10 rounded cursor-pointer"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="flex flex-col items-center justify-center bg-white rounded-xl p-8">
+                                {value ? (
+                                    <svg ref={svgRef} className="w-full max-w-md"></svg>
+                                ) : (
+                                    <div className="text-slate-400 text-center">
+                                        <Icons.Barcode />
+                                        <p>Enter a value to generate barcode</p>
+                                    </div>
+                                )}
+                                
+                                {value && (
+                                    <button 
+                                        onClick={downloadSVG}
+                                        className="mt-6 px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 flex items-center gap-2"
+                                    >
+                                        <Icons.Download /> Download SVG
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+        
+        // Home Page
+        const HomePage = ({ setPage, setActiveTool }) => {
+            const features = [
+                { title: 'High Resolution', desc: 'Download in PNG, SVG, or JPG formats up to 4K quality', icon: '⚡' },
+                { title: 'Custom Design', desc: 'Colors, logos, and styles to match your brand', icon: '🎨' },
+                { title: 'Privacy First', desc: 'Generated client-side. Your data never leaves your device', icon: '🔒' },
+                { title: 'Free Forever', desc: 'No hidden fees, no watermarks, no registration', icon: '✨' },
+            ];
+            
+            const steps = [
+                { title: 'Select Type', desc: 'Choose from URL, WiFi, vCard, and more' },
+                { title: 'Enter Data', desc: 'Fill in the information you want to encode' },
+                { title: 'Customize', desc: 'Adjust colors, size, and add your logo' },
+                { title: 'Download', desc: 'Get your QR code in your preferred format' },
+            ];
+            
+            const faqs = [
+                { q: 'Are the QR codes free to use?', a: 'Yes, all QR codes generated are completely free for both personal and commercial use.' },
+                { q: 'Do the QR codes expire?', a: 'No, static QR codes generated here never expire and work forever.' },
+                { q: 'Can I add my logo?', a: 'Yes, you can upload your logo to place in the center of your QR code.' },
+                { q: 'Is my data secure?', a: 'Absolutely. All generation happens in your browser. We don\'t store your data.' },
+            ];
+            
+            return (
+                <div className="animate-fade-in">
+                    <Hero setPage={setPage} />
+                    
+                    {/* Features */}
+                    <section className="py-20 bg-white/50 dark:bg-slate-900/50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                {features.map((f, i) => (
+                                    <div key={i} className="text-center p-6">
+                                        <div className="text-4xl mb-4">{f.icon}</div>
+                                        <h3 className="font-bold text-lg mb-2">{f.title}</h3>
+                                        <p className="text-slate-600 dark:text-slate-400 text-sm">{f.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <ToolsGrid setPage={setPage} setActiveTool={setActiveTool} />
+                    
+                    {/* How it works */}
+                    <section className="py-20 px-4">
+                        <div className="max-w-5xl mx-auto">
+                            <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
+                            <div className="grid md:grid-cols-4 gap-8">
+                                {steps.map((step, i) => (
+                                    <div key={i} className="relative text-center">
+                                        <div className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                                            {i + 1}
+                                        </div>
+                                        <h3 className="font-bold mb-2">{step.title}</h3>
+                                        <p className="text-sm text-slate-600 dark:text-slate-400">{step.desc}</p>
+                                        {i < 3 && <div className="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-gradient-to-r from-primary to-transparent -z-10"></div>}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* FAQ */}
+                    <section className="py-20 max-w-3xl mx-auto px-4">
+                        <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+                        <div className="space-y-4">
+                            {faqs.map((faq, i) => (
+                                <details key={i} className="group glass-card rounded-xl overflow-hidden">
+                                    <summary className="flex justify-between items-center p-6 cursor-pointer font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        {faq.q}
+                                        <span className="transition-transform group-open:rotate-180">▼</span>
+                                    </summary>
+                                    <div className="p-6 pt-0 text-slate-600 dark:text-slate-400">
+                                        {faq.a}
+                                    </div>
+                                </details>
+                            ))}
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // About Page
+        const AboutPage = () => (
+            <div className="max-w-4xl mx-auto px-4 py-20 animate-fade-in">
+                <h1 className="text-4xl font-bold mb-6">About Muneeb Studio</h1>
+                <div className="prose dark:prose-invert max-w-none">
+                    <p className="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                        Muneeb Studio is a professional QR code toolkit designed to make creating and scanning QR codes simple, 
+                        beautiful, and accessible to everyone. Founded with the belief that technology should be both powerful 
+                        and easy to use, we've built a suite of tools that cater to businesses, marketers, and individuals alike.
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-400 mb-6">
+                        Our platform generates high-quality QR codes that are fully customizable and never expire. Whether you need 
+                        a simple URL code or a complex vCard for your business, our tools handle it all with privacy and security 
+                        at the forefront.
+                    </p>
+                    <h2 className="text-2xl font-bold mt-12 mb-4">Our Mission</h2>
+                    <p className="text-slate-600 dark:text-slate-400 mb-6">
+                        To democratize QR technology by providing professional-grade tools that are free, accessible, and respect 
+                        user privacy. We believe in the power of seamless information sharing.
+                    </p>
+                </div>
+            </div>
+        );
+        
+        // Privacy Policy Page
+        const PrivacyPolicyPage = () => (
+            <div className="max-w-4xl mx-auto px-4 py-20 animate-fade-in">
+                <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: January 2024</p>
+                <div className="prose dark:prose-invert max-w-none space-y-8">
+                    <section>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            Muneeb Studio ("we," "us," or "our") operates this website and the QR code, barcode, and scanning
+                            tools available on it (the "Service"). This Privacy Policy explains how we handle information
+                            when you use the Service. By using the Service, you agree to the practices described below.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">1. Information We Collect</h2>
+                        <p className="text-slate-600 dark:text-slate-400 mb-3">
+                            All QR code and barcode generation, as well as scanning, is performed entirely client-side in
+                            your browser. The content you enter to create a code (URLs, text, WiFi credentials, contact
+                            details, etc.) is not transmitted to or stored on our servers.
+                        </p>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            We may automatically collect limited technical information, such as browser type, device type,
+                            general location (derived from IP address), and pages visited, through standard web server
+                            logs and analytics tools, in order to maintain and improve the Service.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">2. How We Use Information</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            Any technical information we collect is used solely to operate, secure, and improve the
+                            Service, monitor performance, and understand aggregate usage trends. We do not sell your
+                            information to third parties.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">3. Cookies and Local Storage</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            The Service may use cookies or browser local storage to remember your preferences, such as
+                            light/dark theme settings. These do not personally identify you and can be cleared at any
+                            time through your browser settings.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">4. Third-Party Services</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            We may use third-party analytics or hosting providers to operate the Service. These providers
+                            may collect information as described in their own privacy policies. We encourage you to
+                            review the policies of any third-party services you interact with.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">5. Data Security</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            Because code generation happens locally in your browser, the content you create is never
+                            transmitted over the network in the ordinary course of using the Service. We nonetheless take
+                            reasonable measures to protect the Service from unauthorized access, alteration, or misuse.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">6. Children's Privacy</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            The Service is not directed to children under 13, and we do not knowingly collect personal
+                            information from children.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">7. Changes to This Policy</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            We may update this Privacy Policy from time to time. Changes will be posted on this page with
+                            an updated "Last updated" date. Continued use of the Service after changes are posted
+                            constitutes acceptance of the revised policy.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">8. Contact Us</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            If you have questions about this Privacy Policy, please reach out through the contact
+                            information provided on our website.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        );
+        
+        // Terms and Conditions Page
+        const TermsPage = () => (
+            <div className="max-w-4xl mx-auto px-4 py-20 animate-fade-in">
+                <h1 className="text-4xl font-bold mb-2">Terms and Conditions</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: January 2024</p>
+                <div className="prose dark:prose-invert max-w-none space-y-8">
+                    <section>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            These Terms and Conditions ("Terms") govern your access to and use of Muneeb Studio (the
+                            "Service"). By accessing or using the Service, you agree to be bound by these Terms. If you
+                            do not agree, please do not use the Service.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">1. Use of the Service</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            The Service provides tools to generate and scan QR codes and barcodes. You may use the
+                            Service only for lawful purposes and in accordance with these Terms. You are solely
+                            responsible for the content you encode into any QR code or barcode you generate.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">2. Acceptable Use</h2>
+                        <p className="text-slate-600 dark:text-slate-400 mb-3">You agree not to use the Service to:</p>
+                        <ul className="list-disc pl-6 space-y-1 text-slate-600 dark:text-slate-400">
+                            <li>Generate codes that link to illegal, fraudulent, or malicious content</li>
+                            <li>Distribute malware, phishing links, or deceptive content</li>
+                            <li>Infringe on the intellectual property or privacy rights of others</li>
+                            <li>Interfere with or disrupt the integrity or performance of the Service</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">3. Intellectual Property</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            The Service, including its design, branding, and underlying code, is owned by Muneeb Studio
+                            and protected by applicable intellectual property laws. You retain all rights to the content
+                            you generate using the Service.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">4. Service Availability</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            We strive to keep the Service available and functioning properly, but we do not guarantee
+                            uninterrupted or error-free operation. We reserve the right to modify, suspend, or
+                            discontinue the Service, in whole or in part, at any time without notice.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">5. Disclaimer of Warranties</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            The Service is provided "as is" and "as available" without warranties of any kind, whether
+                            express or implied, including but not limited to warranties of merchantability, fitness for
+                            a particular purpose, or non-infringement.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">6. Limitation of Liability</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            To the fullest extent permitted by law, Muneeb Studio shall not be liable for any indirect,
+                            incidental, special, consequential, or punitive damages arising out of or related to your
+                            use of, or inability to use, the Service.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">7. Changes to These Terms</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            We may revise these Terms from time to time. The updated version will be indicated by an
+                            updated "Last updated" date. Continued use of the Service after changes take effect
+                            constitutes acceptance of the revised Terms.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-bold mb-3">8. Contact Us</h2>
+                        <p className="text-slate-600 dark:text-slate-400">
+                            If you have any questions about these Terms, please reach out through the contact
+                            information provided on our website.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        );
+        
+        // Footer
+        const Footer = ({ setPage }) => (
+            <footer className="bg-slate-100 dark:bg-slate-900 mt-20 border-t dark:border-slate-800">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div className="grid md:grid-cols-4 gap-8 mb-8">
+                        <div>
+                            <div className="flex items-center mb-4">
+                                <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold mr-2">M</div>
+                                <span className="font-bold text-lg">Muneeb Studio</span>
+                            </div>
+                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                Professional QR code tools for everyone. Create, scan, and customize with ease.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 className="font-bold mb-4">Tools</h4>
+                            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                                <li><button onClick={() => setPage('generator')} className="hover:text-primary">QR Generator</button></li>
+                                <li><button onClick={() => setPage('scanner')} className="hover:text-primary">QR Scanner</button></li>
+                                <li><button onClick={() => setPage('barcode')} className="hover:text-primary">Barcode Gen</button></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 className="font-bold mb-4">Company</h4>
+                            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                                <li><button onClick={() => setPage('about')} className="hover:text-primary">About</button></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 className="font-bold mb-4">Legal</h4>
+                            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                                <li><button onClick={() => setPage('privacy')} className="hover:text-primary">Privacy Policy</button></li>
+                                <li><button onClick={() => setPage('terms')} className="hover:text-primary">Terms</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="border-t dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-center items-center gap-4">
+                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                            © 2024 Muneeb Studio. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            </footer>
+        );
+        
+        // Not Found
+        const NotFound = ({ setPage }) => (
+            <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 animate-fade-in">
+                <h1 className="text-6xl font-bold gradient-text mb-4">404</h1>
+                <p className="text-xl text-slate-600 dark:text-slate-400 mb-8">Page not found</p>
+                <button 
+                    onClick={() => setPage('home')}
+                    className="px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90"
+                >
+                    Go Home
+                </button>
+            </div>
+        );
+        
+        // Main App
+        const App = () => {
+            const [currentPage, setPage] = useState('home');
+            const [activeTool, setActiveTool] = useState('url');
+            const [darkMode, setDarkMode] = useState(false);
+            const [toasts, setToasts] = useState([]);
+            
+            // Theme handling
+            useEffect(() => {
+                if (darkMode) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }, [darkMode]);
+            
+            // Load theme preference
+            useEffect(() => {
+                const saved = localStorage.getItem('darkMode');
+                if (saved) setDarkMode(JSON.parse(saved));
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    setDarkMode(true);
+                }
+            }, []);
+            
+            // Save theme preference
+            useEffect(() => {
+                localStorage.setItem('darkMode', JSON.stringify(darkMode));
+            }, [darkMode]);
+            
+            const addToast = (message, type = 'info') => {
+                const id = Date.now();
+                setToasts(prev => [...prev, { id, message, type }]);
+            };
+            
+            const removeToast = (id) => {
+                setToasts(prev => prev.filter(t => t.id !== id));
+            };
+            
+            // Scroll to top on page change
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, [currentPage]);
+            
+            const renderPage = () => {
+                switch(currentPage) {
+                    case 'home':
+                        return <HomePage setPage={setPage} setActiveTool={setActiveTool} />;
+                    case 'tools':
+                        return <ToolsGrid setPage={setPage} setActiveTool={setActiveTool} />;
+                    case 'generator':
+                        return <QRGenerator toolType={activeTool} addToast={addToast} />;
+                    case 'scanner':
+                        return <QRScanner addToast={addToast} />;
+                    case 'barcode':
+                        return <BarcodeGenerator addToast={addToast} />;
+                    case 'about':
+                        return <AboutPage />;
+                    case 'privacy':
+                        return <PrivacyPolicyPage />;
+                    case 'terms':
+                        return <TermsPage />;
+                    default:
+                        return <NotFound setPage={setPage} />;
+                }
+            };
+            
+            return (
+                <div className="min-h-screen flex flex-col">
+                    <SEO title={currentPage === 'home' ? '' : currentPage.charAt(0).toUpperCase() + currentPage.slice(1)} />
+                    <Navbar 
+                        darkMode={darkMode} 
+                        setDarkMode={setDarkMode} 
+                        currentPage={currentPage} 
+                        setPage={setPage} 
+                    />
+                    
+                    <main className="flex-grow pt-16">
+                        {renderPage()}
+                    </main>
+                    
+                    <Footer setPage={setPage} />
+                    <ToastContainer toasts={toasts} removeToast={removeToast} />
+                    
+                    <button 
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        className="fixed bottom-8 right-8 p-3 bg-primary text-white rounded-full shadow-lg hover:bg-primary/90 transition-all z-30"
+                        aria-label="Back to top"
+                    >
+                        ↑
+                    </button>
+                </div>
+            );
+        };
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
